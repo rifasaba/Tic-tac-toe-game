@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&family=Jersey+10&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center text-white">
+
+<audio id="music" loop autoplay>
+  <source src="game-audio.mp3" type="audio/mpeg">
+</audio>
+<audio id="btnSound">
+  <source src="btn-click.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Global sound toggle button - visible on all screens -->
+<button id="soundToggle" class="sound-toggle" onclick="toggleSound()">
+  <span id="soundIcon">🔊</span>
+</button>
+
+<div id="landing" class="screen active home-bg">
+  <h1 class="title">TIC TAC TOE</h1>
+  <button class="main-btn" onclick="goToModes()">Start Game</button>
+</div>
+
+<div id="modes" class="screen">
+  <div class="size-preview">
+    <button class="arrow" onclick="prevSize()">◀</button>
+    <div class="preview-box">
+      <img id="sizeImg" src="img/3x3.jpeg" alt="grid preview">
+      <span id="sizeText">3 × 3</span>
+    </div>
+    <button class="arrow" onclick="nextSize()">▶</button>
+  </div>
+
+  <div class="mode-buttons">
+    <button onclick="startMatch('friend')">Play with Friend</button>
+    <button onclick="startMatch('bot')">Play with Robot</button>
+  </div>
+
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<!-- Difficulty Modal -->
+<div id="difficultyModal" class="modal-overlay">
+  <div class="difficulty-modal">
+    <button class="modal-close" onclick="closeDifficultyModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-avatar">🤔</div>
+      <h2 class="modal-title">DIFFICULTY</h2>
+    </div>
+    <div class="modal-content">
+      <div class="difficulty-display" id="difficultyDisplay">Medium</div>
+      <div class="slider-container">
+        <input type="range" id="difficultySlider" class="difficulty-slider" min="0" max="2" value="1" step="1">
+        <div class="slider-labels">
+          <span>Easy</span>
+          <span>Medium</span>
+          <span>Hard</span>
+        </div>
+      </div>
+    </div>
+    <button class="modal-ok-btn" onclick="confirmDifficulty()">OK</button>
+  </div>
+</div>
+
+<div id="game" class="screen">
+  <!-- Turn Indicator with X and O symbols -->
+  <div class="turn-indicator-container">
+    <div class="character-options-bar">
+      <div class="character-option highlighted" data-character="X">
+        <div class="x-symbol">X</div>
+      </div>
+      <div class="character-option" data-character="O">
+        <div class="o-symbol">O</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+  <svg id="winLineSvg"></svg>
+  <div id="board" class="board"></div>
+  <button class="back-btn" onclick="resetToMenu()">Back</button>
+</div>
+
+<!-- UPDATED: Win Screen with new layout -->
+<div id="winScreen" class="screen">
+    <div class="win-content">
+      <h1 id="congratsText" class="congrats-text"></h1>
+      <span id="resultEmoji" class="result-emoji"></span>
+      <h2 id="winText"></h2>
+      <div class="win-buttons">
+        <button onclick="resetToMenu()">Back to Menu</button>
+        <button onclick="startMatch(currentMode)">Play Again</button>
+      </div>
+    </div>
+  </div>
+<canvas id="spaceBg"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
